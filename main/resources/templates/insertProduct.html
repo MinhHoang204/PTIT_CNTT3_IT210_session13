@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm mới sản phẩm</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <h1>THÊM MỚI SẢN PHẨM</h1>
+        <h3 th:if="${error}" th:text="${error}" class="text-danger"></h3>
+
+        <form th:action="@{/products/add}" th:object="${product}" method="post">
+            <div class="form-group">
+                <label for="proName">Tên sản phẩm</label>
+                <input type="text" id="proName" th:field="*{proName}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="producer">Nhà sản xuất</label>
+                <input type="text" id="producer" th:field="*{producer}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="yearMaking">Năm sản xuất</label>
+                <input type="number" id="yearMaking" th:field="*{yearMaking}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="expireDate">Ngày hết hạn</label>
+                <input type="date" id="expireDate" th:field="*{expireDate}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="quantity">Số lượng</label>
+                <input type="number" id="quantity" th:field="*{quantity}" class="form-control">
+            </div>
+            <div class="form-group">
+                <label for="price">Giá bán</label>
+                <input type="text" id="price" th:field="*{price}" class="form-control">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Thêm mới" class="btn btn-primary">
+                <input type="reset" value="Làm lại" class="btn btn-secondary">
+            </div>
+        </form>
+        <a th:href="@{/products}">Trở lại</a>
+    </div>
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

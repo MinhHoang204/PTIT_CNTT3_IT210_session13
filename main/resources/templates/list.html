@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Bệnh nhân</th>
+        <th>Chi tiết</th>
+    </tr>
+
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.patientCode}"></td>
+        <td>
+            <ul>
+                <li th:each="d : ${p.details}">
+                    <span th:text="${d.medicineName}"></span> -
+                    <span th:text="${d.quantity}"></span>
+                </li>
+            </ul>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
